@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light/Dark Mode Cards</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --card-bg: #f4f4f4;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            box-shadow: 0 2px 5px var(--card-shadow);
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        /* Clean button with only icon */
+        #toggleBtn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            padding: 10px;
+            color: var(--text-color);
+            transition: all 0.5s, color 0.3s;
+
+        }
+
+        #toggleBtn:hover {
+            transform: rotate(-90deg);
+        }
+
+        .sun,
+        .moon {
+
+            transition: all 0.5s, color 0.3s;
+        }
+
+        .sun:hover {
+            color: #ff9800;
+            /* orange highlight on hover */
+
+        }
+
+        .moon:hover {
+            color: #0077ff;
+            /* orange highlight on hover */
+
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            box-shadow: 0 2px 8px var(--card-shadow);
+            border-radius: 10px;
+            width: 250px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+    </style>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+        integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <h1>My Cards</h1>
+        <button id="toggleBtn">
+            <i id="icon" class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Card 1</h2>
+            <p>This is card content.</p>
+        </div>
+        <div class="card">
+            <h2>Card 2</h2>
+            <p>This is card content.</p>
+        </div>
+        <div class="card">
+            <h2>Card 3</h2>
+            <p>This is card content.</p>
+        </div>
+        <div class="card">
+            <h2>Card 4</h2>
+            <p>This is card content.</p>
+        </div>
+        <div class="card">
+            <h2>Card 5</h2>
+            <p>This is card content.</p>
+        </div>
+        <div class="card">
+            <h2>Card 6</h2>
+            <p>This is card content.</p>
+        </div>
+    </main>
+
+    <script>
+        const root = document.documentElement;
+        const toggleBtn = document.getElementById("toggleBtn");
+        const icon = document.getElementById("icon");
+
+        const lightTheme = {
+            "--bg-color": "#ffffff",
+            "--text-color": "#000000",
+            "--card-bg": "#f4f4f4",
+            "--card-shadow": "rgba(0,0,0,0.1)"
+        };
+
+        const darkTheme = {
+            "--bg-color": "#121212",
+            "--text-color": "#ffffff",
+            "--card-bg": "#1e1e1e",
+            "--card-shadow": "rgba(255,255,255,0.1)"
+        };
+
+        function applyTheme(theme) {
+            for (let key in theme) {
+                root.style.setProperty(key, theme[key]);
+            }
+        }
+
+        // Detect system preference
+
+        let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(isDark ? darkTheme : lightTheme);
+        icon.className = isDark ? "fa-solid fa-sun sun" : "fa-solid fa-moon moon";
+
+        // Toggle theme
+        toggleBtn.addEventListener("click", () => {
+            isDark = !isDark;
+            applyTheme(isDark ? darkTheme : lightTheme);
+            icon.className = isDark ? "fa-solid fa-sun sun" : "fa-solid fa-moon moon";
+        });
+    </script>
+</body>
+
+</html>
